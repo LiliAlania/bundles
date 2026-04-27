@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html th:replace="~{common/layout :: layout(~{::title}, ~{::header}, ~{::section})}" lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">Language Form</title>
+</head>
+<body>
+<header th:text="${pageTitle}">Language Form</header>
+
+<section>
+    <form class="row g-3" method="post" th:action="${formAction}" th:object="${languageForm}">
+        <div class="col-12">
+            <label class="form-label" for="languageName">Language Name</label>
+            <input class="form-control" id="languageName" required th:field="*{languageName}" th:classappend="${#fields.hasErrors('languageName')} ? ' is-invalid'" type="text">
+            <div class="invalid-feedback" th:errors="*{languageName}">Language name error</div>
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+            <button class="btn btn-primary" th:text="${submitLabel}" type="submit">Save</button>
+            <a class="btn btn-outline-secondary" th:href="@{/language}">Cancel</a>
+        </div>
+    </form>
+</section>
+</body>
+</html>

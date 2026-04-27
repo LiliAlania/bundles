@@ -3,22 +3,22 @@
       xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Items</title>
+    <title>TouristBundles</title>
 </head>
 <body>
-<header>Items</header>
+<header>TouristBundles</header>
 
 <section>
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <p class="text-body-secondary mb-0">Rename this entity to fit your domain.</p>
-        <a class="btn btn-primary" th:href="@{/item/create}">Create item</a>
+        <p class="text-body-secondary mb-0">Manage Tourist Bundles.</p>
+        <a class="btn btn-primary" th:href="@{/touristbundle/create}">Create Tourist Bundle</a>
     </div>
 
     <div class="row g-3 mb-4">
         <div class="col-md-4">
             <div class="card h-100 border-0 bg-body-tertiary">
                 <div class="card-body">
-                    <p class="text-body-secondary small text-uppercase fw-semibold mb-2">Average Price</p>
+                    <p class="text-body-secondary small text-uppercase fw-semibold mb-2">Average Base Price</p>
                     <p class="fs-3 fw-semibold mb-0"
                        th:text="${'$' + #numbers.formatDecimal(priceSummary.average, 1, 'COMMA', 2, 'POINT')}">$0.00</p>
                 </div>
@@ -27,7 +27,7 @@
         <div class="col-md-4">
             <div class="card h-100 border-0 bg-body-tertiary">
                 <div class="card-body">
-                    <p class="text-body-secondary small text-uppercase fw-semibold mb-2">Max Price</p>
+                    <p class="text-body-secondary small text-uppercase fw-semibold mb-2">Max Base Price</p>
                     <p class="fs-3 fw-semibold mb-0"
                        th:text="${'$' + #numbers.formatDecimal(priceSummary.max, 1, 'COMMA', 2, 'POINT')}">$0.00</p>
                 </div>
@@ -36,7 +36,7 @@
         <div class="col-md-4">
             <div class="card h-100 border-0 bg-body-tertiary">
                 <div class="card-body">
-                    <p class="text-body-secondary small text-uppercase fw-semibold mb-2">Min Price</p>
+                    <p class="text-body-secondary small text-uppercase fw-semibold mb-2">Min Base Price</p>
                     <p class="fs-3 fw-semibold mb-0"
                        th:text="${'$' + #numbers.formatDecimal(priceSummary.min, 1, 'COMMA', 2, 'POINT')}">$0.00</p>
                 </div>
@@ -50,24 +50,28 @@
             <tr>
                 <th scope="col">ID</th>
                 <th scope="col">Name</th>
-                <th scope="col">Description</th>
-                <th scope="col">Price</th>
+                <th scope="col">Base Price</th>
+                <th scope="col">Available Slots</th>
+                <th scope="col">Max Capacity</th>
+                <th scope="col">Provider ID</th>
                 <th class="text-end" scope="col">Actions</th>
             </tr>
             </thead>
             <tbody>
-            <tr th:if="${#lists.isEmpty(items)}">
-                <td class="text-center text-body-secondary" colspan="5">No items yet.</td>
+            <tr th:if="${#lists.isEmpty(touristBundles)}">
+                <td class="text-center text-body-secondary" colspan="7">No tourist bundles yet.</td>
             </tr>
-            <tr th:each="item : ${items}">
-                <td th:text="${item.id}">1</td>
-                <td class="fw-semibold" th:text="${item.name}">Sample item</td>
-                <td th:text="${item.description}">Description</td>
-                <td th:text="${'$' + #numbers.formatDecimal(item.price, 1, 'COMMA', 2, 'POINT')}">$0.00</td>
+            <tr th:each="touristBundle : ${touristBundles}">
+                <td th:text="${touristBundle.bundleID}">1</td>
+                <td class="fw-semibold" th:text="${touristBundle.bundleName}">Sample bundle</td>
+                <td th:text="${'$' + #numbers.formatDecimal(touristBundle.basePrice, 1, 'COMMA', 2, 'POINT')}">$0.00</td>
+                <td th:text="${touristBundle.availableSlots}">0</td>
+                <td th:text="${touristBundle.maxCapacity}">0</td>
+                <td th:text="${touristBundle.providerID}">1</td>
                 <td>
                     <div class="d-flex justify-content-end gap-2">
-                        <a class="btn btn-sm btn-outline-secondary" th:href="@{/item/{id}/edit(id=${item.id})}">Edit</a>
-                        <form method="post" th:action="@{/item/{id}/delete(id=${item.id})}">
+                        <a class="btn btn-sm btn-outline-secondary" th:href="@{/touristbundle/{id}/edit(id=${touristBundle.bundleID})}">Edit</a>
+                        <form method="post" th:action="@{/touristbundle/{id}/delete(id=${touristBundle.bundleID})}">
                             <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
                         </form>
                     </div>

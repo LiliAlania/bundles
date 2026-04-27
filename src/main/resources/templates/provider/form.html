@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html th:replace="~{common/layout :: layout(~{::title}, ~{::header}, ~{::section})}" lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">Provider Form</title>
+</head>
+<body>
+<header th:text="${pageTitle}">Provider Form</header>
+
+<section>
+    <form class="row g-3" method="post" th:action="${formAction}" th:object="${providerForm}">
+        <div class="col-12">
+            <label class="form-label" for="providerName">Provider Name</label>
+            <input class="form-control" id="providerName" required th:field="*{providerName}" th:classappend="${#fields.hasErrors('providerName')} ? ' is-invalid'" type="text">
+            <div class="invalid-feedback" th:errors="*{providerName}">Provider name error</div>
+        </div>
+
+        <div class="col-12">
+            <label class="form-label" for="parentProviderID">Parent Provider ID</label>
+            <input class="form-control" id="parentProviderID" th:field="*{parentProviderID}" th:classappend="${#fields.hasErrors('parentProviderID')} ? ' is-invalid'" type="number">
+            <div class="invalid-feedback" th:errors="*{parentProviderID}">Parent provider ID error</div>
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+            <button class="btn btn-primary" th:text="${submitLabel}" type="submit">Save</button>
+            <a class="btn btn-outline-secondary" th:href="@{/provider}">Cancel</a>
+        </div>
+    </form>
+</section>
+</body>
+</html>

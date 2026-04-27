@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html th:replace="~{common/layout :: layout(~{::title}, ~{::header}, ~{::section})}" lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reports</title>
+</head>
+<body>
+<header>Reports</header>
+
+<section>
+    <div class="mb-4">
+        <p class="text-body-secondary">Browse the available database reports.</p>
+    </div>
+
+    <div class="list-group">
+        <a th:each="report : ${reports}"
+           class="list-group-item list-group-item-action"
+           th:href="@{/reports/{id}(id=${report.id})}"
+           th:text="${report.name}">Report Name</a>
+    </div>
+</section>
+</body>
+</html>

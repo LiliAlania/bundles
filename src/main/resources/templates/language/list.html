@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html th:replace="~{common/layout :: layout(~{::title}, ~{::header}, ~{::section})}" lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Languages</title>
+</head>
+<body>
+<header>Languages</header>
+
+<section>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <p class="text-body-secondary mb-0">Manage Languages.</p>
+        <a class="btn btn-primary" th:href="@{/language/create}">Create Language</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle mb-0">
+            <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Name</th>
+                <th class="text-end" scope="col">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(languages)}">
+                <td class="text-center text-body-secondary" colspan="3">No languages yet.</td>
+            </tr>
+            <tr th:each="language : ${languages}">
+                <td th:text="${language.languageID}">1</td>
+                <td class="fw-semibold" th:text="${language.languageName}">Sample language</td>
+                <td>
+                    <div class="d-flex justify-content-end gap-2">
+                        <a class="btn btn-sm btn-outline-secondary" th:href="@{/language/{id}/edit(id=${language.languageID})}">Edit</a>
+                        <form method="post" th:action="@{/language/{id}/delete(id=${language.languageID})}">
+                            <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

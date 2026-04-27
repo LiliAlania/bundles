@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html th:replace="~{common/layout :: layout(~{::title}, ~{::header}, ~{::section})}" lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">Booking Form</title>
+</head>
+<body>
+<header th:text="${pageTitle}">Booking Form</header>
+
+<section>
+    <form class="row g-3" method="post" th:action="${formAction}" th:object="${bookingForm}">
+        <div class="col-md-6">
+            <label class="form-label" for="customerID">Customer</label>
+            <select class="form-select" id="customerID" required th:field="*{customerID}" th:classappend="${#fields.hasErrors('customerID')} ? ' is-invalid'">
+                <option value="">Select Customer</option>
+                <option th:each="i : ${#numbers.sequence(1, 10)}" th:value="${i}" th:text="'Customer ' + ${i} + ' (ID: ' + ${i} + ')'">Customer</option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{customerID}">Customer error</div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="bundleID">Tourist Bundle</label>
+            <select class="form-select" id="bundleID" required th:field="*{bundleID}" th:classappend="${#fields.hasErrors('bundleID')} ? ' is-invalid'">
+                <option value="">Select Bundle</option>
+                <option th:each="bundle : ${availableBundles}" th:value="${bundle.bundleID}" th:text="${bundle.bundleName + ' (' + bundle.bundleID + ') - $' + #numbers.formatDecimal(bundle.basePrice, 1, 'COMMA', 2, 'POINT')}" th:data-price="${bundle.basePrice}">Bundle</option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{bundleID}">Bundle error</div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="bookingDate">Booking Date</label>
+            <input class="form-control" id="bookingDate" required th:field="*{bookingDate}" th:classappend="${#fields.hasErrors('bookingDate')} ? ' is-invalid'" type="date">
+            <div class="invalid-feedback" th:errors="*{bookingDate}">Booking date error</div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="totalPrice">Total Price</label>
+            <input class="form-control" id="totalPrice" min="0.01" required step="0.01" th:field="*{totalPrice}" th:classappend="${#fields.hasErrors('totalPrice')} ? ' is-invalid'" type="number">
+            <div class="invalid-feedback" th:errors="*{totalPrice}">Total price error</div>
+            <div class="form-text">Price is auto-filled from bundle's base price but can be edited.</div>
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+            <button class="btn btn-primary" th:text="${submitLabel}" type="submit">Save</button>
+            <a class="btn btn-outline-secondary" th:href="@{/booking}">Cancel</a>
+        </div>
+    </form>
+</section>
+
+<script>
+    document.getElementById('bundleID').addEventListener('change', function() {
+        const selectedOption = this.options[this.selectedIndex];
+        const price = selectedOption.getAttribute('data-price');
+        if (price) {
+            document.getElementById('totalPrice').value = price;
+        }
+    });
+</script>
+</body>
+</html>

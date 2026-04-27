@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html th:replace="~{common/layout :: layout(~{::title}, ~{::header}, ~{::section})}" lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${report.name}">Report</title>
+</head>
+<body>
+<header th:text="${report.name}">Report Name</header>
+
+<section>
+    <div class="mb-4 d-flex justify-content-between align-items-center">
+        <p class="text-body-secondary mb-0">Viewing <strong th:text="${report.name}">Report Name</strong>.</p>
+        <a class="btn btn-outline-secondary" th:href="@{/reports}">Back to reports</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle mb-0">
+            <thead>
+            <tr>
+                <th th:each="column : ${columns}" th:text="${column}">Column</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${rows.isEmpty()}">
+                <td class="text-center text-body-secondary" th:colspan="${columns.size()}">No rows available.</td>
+            </tr>
+            <tr th:each="row : ${rows}">
+                <td th:each="column : ${columns}"
+                    th:text="${row.get(column)}">Value</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

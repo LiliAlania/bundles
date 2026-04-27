@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html th:replace="~{common/layout :: layout(~{::title}, ~{::header}, ~{::section})}" lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">TouristBundle Form</title>
+</head>
+<body>
+<header th:text="${pageTitle}">TouristBundle Form</header>
+
+<section>
+    <form class="row g-3" method="post" th:action="${formAction}" th:object="${touristBundleForm}">
+        <div class="col-12">
+            <label class="form-label" for="bundleName">Bundle Name</label>
+            <input class="form-control" id="bundleName" required th:field="*{bundleName}" th:classappend="${#fields.hasErrors('bundleName')} ? ' is-invalid'" type="text">
+            <div class="invalid-feedback" th:errors="*{bundleName}">Bundle name error</div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="availableSlots">Available Slots</label>
+            <input class="form-control" id="availableSlots" min="0" required th:field="*{availableSlots}" th:classappend="${#fields.hasErrors('availableSlots')} ? ' is-invalid'" type="number">
+            <div class="invalid-feedback" th:errors="*{availableSlots}">Available slots error</div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="validityPeriod">Validity Period (days)</label>
+            <input class="form-control" id="validityPeriod" min="0" th:field="*{validityPeriod}" th:classappend="${#fields.hasErrors('validityPeriod')} ? ' is-invalid'" type="number">
+            <div class="invalid-feedback" th:errors="*{validityPeriod}">Validity period error</div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="startDate">Start Date</label>
+            <input class="form-control" id="startDate" th:field="*{startDate}" th:classappend="${#fields.hasErrors('startDate')} ? ' is-invalid'" type="date">
+            <div class="invalid-feedback" th:errors="*{startDate}">Start date error</div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="endDate">End Date</label>
+            <input class="form-control" id="endDate" th:field="*{endDate}" th:classappend="${#fields.hasErrors('endDate')} ? ' is-invalid'" type="date">
+            <div class="invalid-feedback" th:errors="*{endDate}">End date error</div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="duration">Duration (days)</label>
+            <input class="form-control" id="duration" min="0" th:field="*{duration}" th:classappend="${#fields.hasErrors('duration')} ? ' is-invalid'" type="number">
+            <div class="invalid-feedback" th:errors="*{duration}">Duration error</div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="basePrice">Base Price</label>
+            <input class="form-control" id="basePrice" min="0" required step="0.01" th:field="*{basePrice}" th:classappend="${#fields.hasErrors('basePrice')} ? ' is-invalid'" type="number">
+            <div class="invalid-feedback" th:errors="*{basePrice}">Base price error</div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="maxCapacity">Max Capacity</label>
+            <input class="form-control" id="maxCapacity" min="1" required th:field="*{maxCapacity}" th:classappend="${#fields.hasErrors('maxCapacity')} ? ' is-invalid'" type="number">
+            <div class="invalid-feedback" th:errors="*{maxCapacity}">Max capacity error</div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="averageRating">Average Rating</label>
+            <input class="form-control" id="averageRating" min="0" max="5" step="0.01" th:field="*{averageRating}" th:classappend="${#fields.hasErrors('averageRating')} ? ' is-invalid'" type="number">
+            <div class="invalid-feedback" th:errors="*{averageRating}">Average rating error</div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="reviewCount">Review Count</label>
+            <input class="form-control" id="reviewCount" min="0" required th:field="*{reviewCount}" th:classappend="${#fields.hasErrors('reviewCount')} ? ' is-invalid'" type="number">
+            <div class="invalid-feedback" th:errors="*{reviewCount}">Review count error</div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="providerID">Provider</label>
+            <select class="form-select" id="providerID" required th:field="*{providerID}" th:classappend="${#fields.hasErrors('providerID')} ? ' is-invalid'">
+                <option th:if="${providers.empty}" value="" disabled selected>No providers available</option>
+                <option th:if="${!providers.empty}" value="" disabled selected>Select a provider</option>
+                <option th:each="provider : ${providers}"
+                        th:value="${provider.providerID()}"
+                        th:text="${provider.providerID()} + ' - ' + ${provider.providerName()}">
+                </option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{providerID}">Provider selection error</div>
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+            <button class="btn btn-primary" th:text="${submitLabel}" type="submit">Save</button>
+            <a class="btn btn-outline-secondary" th:href="@{/touristbundle}">Cancel</a>
+        </div>
+    </form>
+</section>
+</body>
+</html>
