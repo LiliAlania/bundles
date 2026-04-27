@@ -27,7 +27,7 @@
             </tr>
             <tr th:each="row : ${rows}">
                 <td th:each="column : ${columns}"
-                    th:text="${row.get(column)}">Value</td>
+                    th:text="${row[column]}">Value</td>
             </tr>
             </tbody>
         </table>

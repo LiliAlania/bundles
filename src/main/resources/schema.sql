@@ -248,23 +248,21 @@ FROM TouristBundle b
 JOIN Provider p ON b.provider_id = p.provider_id
 LEFT JOIN TouristBundle_Category bc ON b.bundle_id = bc.bundle_id
 LEFT JOIN Category c ON bc.category_id = c.category_id
+WHERE b.available_slots > 0
 GROUP BY b.bundle_id, b.bundle_name, b.base_price, b.available_slots, b.average_rating, b.review_count, p.provider_name, b.duration;
 
 CREATE VIEW vw_BundlePopularity AS
 SELECT
     b.bundle_id AS bundleID,
     b.bundle_name AS bundleName,
-    p.provider_name AS providerName,
-    COALESCE(COUNT(r.review_id), 0) AS reviewCount,
+    COUNT(bo.booking_id) AS totalBookings,
+    COALESCE(SUM(bo.total_price), 0.00) AS totalRevenue,
     b.average_rating AS averageRating,
-    COUNT(DISTINCT bo.booking_id) AS totalBookings,
-    COALESCE(SUM(bo.total_price), 0.00) AS totalRevenue
+    b.review_count AS reviewCount
 FROM TouristBundle b
-JOIN Provider p ON b.provider_id = p.provider_id
-LEFT JOIN Review r ON b.bundle_id = r.bundle_id
 LEFT JOIN Booking bo ON b.bundle_id = bo.bundle_id
-GROUP BY b.bundle_id, b.bundle_name, p.provider_name, b.average_rating
-ORDER BY reviewCount DESC, totalBookings DESC;
+GROUP BY b.bundle_id, b.bundle_name, b.average_rating, b.review_count
+ORDER BY totalBookings DESC;
 
 CREATE VIEW vw_BundleDiscounts AS
 SELECT
@@ -286,15 +284,11 @@ SELECT
     b.booking_id AS bookingID,
     b.booking_date AS bookingDate,
     b.total_price AS totalPrice,
-    c.customer_id AS customerID,
     c.name AS customerName,
-    c.email AS customerEmail,
-    p.provider_id AS providerID,
-    p.provider_name AS providerName,
-    tb.bundle_id AS bundleID,
     tb.bundle_name AS bundleName,
     tb.start_date AS bundleStartDate,
     tb.end_date AS bundleEndDate,
+    p.provider_name AS providerName,
     bc.phone AS contactPhone,
     bc.email AS contactEmail
 FROM Booking b
